@@ -7,6 +7,7 @@ Usage: python3 beat_analysis.py reference.mp4 [--duration 30] [--output beats.js
 from __future__ import annotations
 
 import argparse
+from media_runtime import RUNTIME
 import json
 import math
 from pathlib import Path

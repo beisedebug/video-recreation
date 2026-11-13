@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local, deterministic media helpers. FFmpeg required; ffprobe optional."""
 import argparse
+from media_runtime import RUNTIME
 import json
 import math
 import re

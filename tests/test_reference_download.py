@@ -19,6 +19,9 @@ sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "download_reference.py"
+# The downloader now shares sibling media_runtime with the other CLI scripts.
+# Keep this test independently runnable instead of relying on discovery order.
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location("reference_downloader_test_subject", SCRIPT)
 reference = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(reference)

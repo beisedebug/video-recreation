@@ -28,6 +28,13 @@
 
 本项目采用其逐秒观察、手势／表情／体态分轨、动作质感与运镜排查思路，重新整理为 `references/dance-analysis.md`。`beat_analysis.py` 和 `motion_check.py` 已重新实现，分别输出候选节拍与画面变化量，不保留原包将首峰视作小节首拍或把帧差视作人体动量的结论。原始 ZIP 与其完整文档不随仓库发布。
 
+## rea-video
+
+- 来源：[JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video)。
+- 初次适配依据：v0.1.0，提交 `3550ff6780a5f0502d37c292f79ad8a4f67fb54e`。
+- 使用方式：`scripts/rea_bridge.py` 调用用户独立安装的 CLI，或导入 `rea_video.breakdown.v1` 结果；本仓库不打包 rea-video 引擎、模型或其运行配置。
+- 本地新增：快照绑定的独立复核、来源争议保留、图文误报排除、镜内动作阶段与 JSON/Markdown/HTML 统一报告。它不改变上游分类器，也不自动调用视频生成。详见[分析桥接](references/analysis-bridge.md)。
+
 ## 外部工具与间接依赖
 
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp)：通用媒体提取与下载，作为外部工具调用。

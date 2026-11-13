@@ -1,4 +1,4 @@
 interface:
-  display_name: "视频下载、舞蹈提取与复刻"
-  short_description: "获取链接或本地参考，提取舞蹈动作与节拍，通过镜头选择和对话加入创意后复刻"
-  default_prompt: "使用 $video-recreation 获取并分析我的参考视频；舞蹈按动作与节拍拆解，运镜沿用原片或按我的想法调整，复用已确认配置并按要求交付提示词或成片。"
+  display_name: "视频拆解与复刻"
+  short_description: "结合来源、图文与声音分析及画面复核，完成动作、运镜、局部重剪与复刻验收"
+  default_prompt: "使用 $video-recreation 拆解并复刻我的参考视频；按需结合 rea-video 复核来源、后期层和声音，保留完整故事与动作，复用已确认配置，交付完整提示词或成片。"

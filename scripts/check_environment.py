@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check local media dependencies without network, credentials, or installation."""
 import argparse
+from media_runtime import RUNTIME
 import json
 from pathlib import Path
 import platform
@@ -101,6 +102,7 @@ def inspect_environment(workspace, host="other"):
         warnings.append("AAC encoder unavailable: the bundled renderer cannot encode audio.")
     return {
         "host_declared": host,
+        "local_runtime": RUNTIME,
         "platform": platform.system(),
         "checks": {
             "python": {"status": "pass" if python_ok else "unsupported", "version": platform.python_version()},

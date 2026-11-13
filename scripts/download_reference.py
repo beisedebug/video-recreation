@@ -9,6 +9,7 @@ or optional third-party WeChat resolution.
 from __future__ import annotations
 
 import argparse
+from media_runtime import RUNTIME
 import contextlib
 import hashlib
 import importlib.util

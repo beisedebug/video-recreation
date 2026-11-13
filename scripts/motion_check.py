@@ -8,6 +8,7 @@ Usage: python3 motion_check.py reference.mp4 generated.mp4 [--output motion.json
 from __future__ import annotations
 
 import argparse
+from media_runtime import RUNTIME
 import json
 import math
 from pathlib import Path

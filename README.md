@@ -1,5 +1,7 @@
 # video-recreation
 
+已融合可选 rea-video 分析：在原有下载、舞蹈/运镜、生成、重剪和验收流程中加入制作来源、图文层、声音候选与独立复核。机器结果保留为候选，复核记录统一导出 JSON、Markdown、HTML。参见 [分析桥接](references/analysis-bridge.md)。
+
 从参考视频拆镜、反推提示词并制作复刻视频，也支持指定转场重做、已有素材重剪、配乐与字幕调整。
 
 现在可直接输入**视频分享链接或本地视频**。内置下载入口把素材获取、验证与后续提取连接起来；舞蹈视频另有逐秒动作、候选节拍、手势／表情／体态和动作质感分析。
@@ -41,7 +43,7 @@ $video-recreation
 
 选择镜头卡不代表所有模型都能精确执行，也不替用户选择新的生成服务。实际支持项按所选渠道检查，质量按试片验收。
 
-完整的安装、模型选择、复刻、转场重做、重剪和交付步骤，见 [操作手册](操作手册.md)。手册附有可复制的需求模板、终端命令和 Muse 实测记录。
+完整的安装、模型选择、复刻、转场重做、重剪和交付步骤，见 [操作手册](usage_guide.md)。手册附有可复制的需求模板、终端命令和 Muse 实测记录。
 
 ## Codex
 
@@ -81,7 +83,7 @@ python3 scripts/check_environment.py --host muse --workspace . --report work/env
 
 ## 内容
 
-- [操作手册](操作手册.md)：从提交参考视频到下载成片的完整操作步骤。
+- [操作手册](usage_guide.md)：从提交参考视频到下载成片的完整操作步骤。
 - [SKILL.md](SKILL.md)：范围、工作流和验收要求。
 - [references/generation.md](references/generation.md)：模型选择、权限和续跑。
 - [references/production.md](references/production.md)：拆镜、换装转场与重剪。
@@ -92,6 +94,8 @@ python3 scripts/check_environment.py --host muse --workspace . --report work/env
 
 ## 验证状态
 
+rea-video 桥接新增 12 项离线语义测试，覆盖来源争议、复核快照绑定、OCR 更正、音频未试听、动作边界与报告一致性；也已用本地视频验证拆解和既有结果导入。生成成片的动作与听感仍需逐次验收。
+
 可复跑的离线检查位于 `tests/`，运行方法和依赖见 [测试说明](tests/README.md)。测试使用临时生成的音视频，不上传参考素材、不调用付费生成服务。
 
 下载与舞蹈融合版在本机以合成媒体验证节拍边界情况、帧差采样一致性和本地导入，并离线检查下载结果处理；未把这些检查称为真实平台链接下载实测。用户附件中的指定模型、固定时长、默认角色、发布与超分步骤没有作为默认执行规则导入。
@@ -100,7 +104,7 @@ python3 scripts/check_environment.py --host muse --workspace . --report work/env
 
 2026 年 10 月 16–17 日，在 Muse 网页端完成了一次 5 秒舞蹈测试：加载完整技能包、检查环境、分析参考、生成两版关键帧、生成视频、合成原音乐并下载附件。成片为 704×1248、24 fps、120 帧，本地完整解码通过。
 
-这次跑通了生成和交付流程，舞蹈复刻验收仍未通过：人物外观、抬脚、手臂高度、重复动作和结尾姿态与参考有差异。这里只验证了 5 秒片段，尚未完成整段复刻。工具未返回模型版本，记录为“由渠道管理”。详细结果见 [操作手册第 10 节](操作手册.md#10-这次-muse-测试验证了什么)。
+这次跑通了生成和交付流程，舞蹈复刻验收仍未通过：人物外观、抬脚、手臂高度、重复动作和结尾姿态与参考有差异。这里只验证了 5 秒片段，尚未完成整段复刻。工具未返回模型版本，记录为“由渠道管理”。详细结果见 [操作手册第 10 节](usage_guide.md#10-这次-muse-测试验证了什么)。
 
 macOS 的环境检查测试及“探测→抽帧→重剪→完整解码”离线媒体验证也已通过。Muse Code 的安装命令未在本次测试中执行；其他账号、入口和模型渠道仍需按实际环境检查。
 
@@ -108,8 +112,9 @@ macOS 的环境检查测试及“探测→抽帧→重剪→完整解码”离�
 
 ## 致谢与来源
 
-感谢以下作者与项目的开放分享，使本项目能够把镜头参考、视频获取与舞蹈分析连接起来：
+感谢以下作者与项目的开放分享，使本项目能够把镜头参考、视频获取、舞蹈分析与制作拆解连接起来：
 
+- **[JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video)**：感谢制作来源、后期层与声音拆解的思路和工具。本项目通过可选桥接调用独立安装的 rea-video，并增加复核、动作时间线与统一报告；不随包复制其引擎或模型。
 - **[FizzEat / 王大锤](https://github.com/FizzEat/seedance-prompts-zh)**：感谢 Seedance 中文标题、镜头分类和案例整理。本项目使用其中 82 条案例元数据，保留原作者、原帖链接和第三方复测说明；整理内容遵循 CC BY 4.0。
 - **[Nuos/awesome-seedance](https://github.com/Nuos/awesome-seedance)**、其上游 **[LearnPrompt/awesome-seedance](https://github.com/LearnPrompt/awesome-seedance)** 与 **[GoodCase.ai](https://goodcase.ai)**：感谢案例整理与复测资料，也感谢 Carl（卡尔的AI沃茨）及每一位原帖创作者。
 - **[向阳乔木（joeseesun）](https://github.com/joeseesun/qiaomu-download)**：感谢 qiaomu-download 的视频下载与适配能力。随包保留 MIT 版权和许可证，[来源记录](vendor/qiaomu-download/ORIGIN.md)列明版本、原始文件摘要及本地修改。
